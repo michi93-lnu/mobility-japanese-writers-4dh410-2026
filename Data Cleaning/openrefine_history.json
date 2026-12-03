@@ -1,0 +1,2306 @@
+[
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "person",
+    "expression": "grel:value.trim().replace(\"http://www.wikidata.org/entity/\", \"\")",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Text transform on cells in column person using expression grel:value.trim().replace(\"http://www.wikidata.org/entity/\", \"\")"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "birthPlace",
+    "expression": "grel:value.trim().replace(\"http://www.wikidata.org/entity/\", \"\")",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Text transform on cells in column birthPlace using expression grel:value.trim().replace(\"http://www.wikidata.org/entity/\", \"\")"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "deathPlace",
+    "expression": "grel:value.trim().replace(\"http://www.wikidata.org/entity/\", \"\")",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Text transform on cells in column deathPlace using expression grel:value.trim().replace(\"http://www.wikidata.org/entity/\", \"\")"
+  },
+  {
+    "op": "core/row-reorder",
+    "mode": "row-based",
+    "sorting": {
+      "criteria": [
+        {
+          "valueType": "string",
+          "column": "person",
+          "blankPosition": 2,
+          "errorPosition": 1,
+          "reverse": false,
+          "caseSensitive": false
+        }
+      ]
+    },
+    "description": "Reorder rows"
+  },
+  {
+    "op": "core/blank-down",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "person",
+    "description": "Leere die Zellen in Spalte person"
+  },
+  {
+    "op": "core/multivalued-cell-join",
+    "columnName": "birthYear",
+    "keyColumnName": "person",
+    "separator": "|",
+    "description": "Join multi-valued cells in column birthYear"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "record-based"
+    },
+    "columnName": "birthYear",
+    "expression": "grel:if(value.toString().split(\"|\").uniques().length() == 1, value.toString().split(\"|\")[0], value)",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Text transform on cells in column birthYear using expression grel:if(value.toString().split(\"|\").uniques().length() == 1, value.toString().split(\"|\")[0], value)"
+  },
+  {
+    "op": "core/multivalued-cell-join",
+    "columnName": "deathYear",
+    "keyColumnName": "person",
+    "separator": "|",
+    "description": "Join multi-valued cells in column deathYear"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "record-based"
+    },
+    "columnName": "deathYear",
+    "expression": "grel:if(value.toString().split(\"|\").uniques().length() == 1, value.toString().split(\"|\")[0], value)",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Text transform on cells in column deathYear using expression grel:if(value.toString().split(\"|\").uniques().length() == 1, value.toString().split(\"|\")[0], value)"
+  },
+  {
+    "op": "core/multivalued-cell-join",
+    "columnName": "genderLabel",
+    "keyColumnName": "person",
+    "separator": "|",
+    "description": "Join multi-valued cells in column genderLabel"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "record-based"
+    },
+    "columnName": "genderLabel",
+    "expression": "grel:if(value.toString().split(\"|\").uniques().length() == 1, value.toString().split(\"|\")[0], value)",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Text transform on cells in column genderLabel using expression grel:if(value.toString().split(\"|\").uniques().length() == 1, value.toString().split(\"|\")[0], value)"
+  },
+  {
+    "op": "core/multivalued-cell-join",
+    "columnName": "birthPlace",
+    "keyColumnName": "person",
+    "separator": "|",
+    "description": "Join multi-valued cells in column birthPlace"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "record-based"
+    },
+    "columnName": "birthPlace",
+    "expression": "grel:if(value.toString().split(\"|\").uniques().length() == 1, value.toString().split(\"|\")[0], value)",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Text transform on cells in column birthPlace using expression grel:if(value.toString().split(\"|\").uniques().length() == 1, value.toString().split(\"|\")[0], value)"
+  },
+  {
+    "op": "core/multivalued-cell-join",
+    "columnName": "birthPlaceLabel",
+    "keyColumnName": "person",
+    "separator": "|",
+    "description": "Join multi-valued cells in column birthPlaceLabel"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "record-based"
+    },
+    "columnName": "birthPlaceLabel",
+    "expression": "grel:if(value.toString().split(\"|\").uniques().length() == 1, value.toString().split(\"|\")[0], value)",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Text transform on cells in column birthPlaceLabel using expression grel:if(value.toString().split(\"|\").uniques().length() == 1, value.toString().split(\"|\")[0], value)"
+  },
+  {
+    "op": "core/multivalued-cell-join",
+    "columnName": "birthCoord",
+    "keyColumnName": "person",
+    "separator": "|",
+    "description": "Join multi-valued cells in column birthCoord"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "record-based"
+    },
+    "columnName": "birthCoord",
+    "expression": "grel:if(value.toString().split(\"|\").uniques().length() == 1, value.toString().split(\"|\")[0], value)",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Text transform on cells in column birthCoord using expression grel:if(value.toString().split(\"|\").uniques().length() == 1, value.toString().split(\"|\")[0], value)"
+  },
+  {
+    "op": "core/multivalued-cell-join",
+    "columnName": "deathPlace",
+    "keyColumnName": "person",
+    "separator": "|",
+    "description": "Join multi-valued cells in column deathPlace"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "record-based"
+    },
+    "columnName": "deathPlace",
+    "expression": "grel:if(value.toString().split(\"|\").uniques().length() == 1, value.toString().split(\"|\")[0], value)",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Text transform on cells in column deathPlace using expression grel:if(value.toString().split(\"|\").uniques().length() == 1, value.toString().split(\"|\")[0], value)"
+  },
+  {
+    "op": "core/multivalued-cell-join",
+    "columnName": "deathPlaceLabel",
+    "keyColumnName": "person",
+    "separator": "|",
+    "description": "Join multi-valued cells in column deathPlaceLabel"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "record-based"
+    },
+    "columnName": "deathPlaceLabel",
+    "expression": "grel:if(value.toString().split(\"|\").uniques().length() == 1, value.toString().split(\"|\")[0], value)",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Text transform on cells in column deathPlaceLabel using expression grel:if(value.toString().split(\"|\").uniques().length() == 1, value.toString().split(\"|\")[0], value)"
+  },
+  {
+    "op": "core/multivalued-cell-join",
+    "columnName": "deathCoord",
+    "keyColumnName": "person",
+    "separator": "|",
+    "description": "Join multi-valued cells in column deathCoord"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "record-based"
+    },
+    "columnName": "deathCoord",
+    "expression": "grel:if(value.toString().split(\"|\").uniques().length() == 1, value.toString().split(\"|\")[0], value)",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Text transform on cells in column deathCoord using expression grel:if(value.toString().split(\"|\").uniques().length() == 1, value.toString().split(\"|\")[0], value)"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "record-based"
+    },
+    "columnName": "birthCoord",
+    "expression": "grel:if(cells[\"birthPlace\"].value.contains(\"|\"), value, value.split(\"|\")[0])",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Text transform on cells in column birthCoord using expression grel:if(cells[\"birthPlace\"].value.contains(\"|\"), value, value.split(\"|\")[0])"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "record-based"
+    },
+    "columnName": "deathCoord",
+    "expression": "grel:if(cells[\"deathPlace\"].value.contains(\"|\"), value, value.split(\"|\")[0])",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Text transform on cells in column deathCoord using expression grel:if(cells[\"deathPlace\"].value.contains(\"|\"), value, value.split(\"|\")[0])"
+  },
+  {
+    "op": "core/row-removal",
+    "engineConfig": {
+      "facets": [
+        {
+          "type": "list",
+          "name": "person",
+          "expression": "isBlank(value)",
+          "columnName": "person",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": true,
+                "l": "true"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        }
+      ],
+      "mode": "row-based"
+    },
+    "description": "Remove rows"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "person",
+    "expression": "grel:\"\"",
+    "onError": "set-to-blank",
+    "newColumnName": "note",
+    "columnInsertIndex": 1,
+    "description": "Create column note at index 1 based on column person using expression grel:\"\""
+  },
+  {
+    "op": "core/column-addition-by-fetching-urls",
+    "engineConfig": {
+      "facets": [
+        {
+          "type": "list",
+          "name": "birthPlace",
+          "expression": "isBlank(value)",
+          "columnName": "birthPlace",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": false,
+                "l": "false"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        },
+        {
+          "type": "list",
+          "name": "birthCoord",
+          "expression": "isBlank(value)",
+          "columnName": "birthCoord",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": true,
+                "l": "true"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        },
+        {
+          "type": "list",
+          "name": "deathPlace",
+          "expression": "isBlank(value)",
+          "columnName": "deathPlace",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": false,
+                "l": "false"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        }
+      ],
+      "mode": "row-based"
+    },
+    "baseColumnName": "birthPlace",
+    "urlExpression": "grel:\"https://www.wikidata.org/w/api.php?action=wbgetclaims&format=json&property=P131&entity=\" + value",
+    "onError": "store-error",
+    "newColumnName": "b_p131_json",
+    "columnInsertIndex": 9,
+    "delay": 500,
+    "cacheResponses": true,
+    "httpHeadersJson": [
+      {
+        "name": "authorization",
+        "value": ""
+      },
+      {
+        "name": "if-modified-since",
+        "value": ""
+      },
+      {
+        "name": "accept-language",
+        "value": ""
+      },
+      {
+        "name": "accept-encoding",
+        "value": ""
+      },
+      {
+        "name": "user-agent",
+        "value": "HausarbeitDH/1.0 (Kontakt: mm226ap@student.lnu.se"
+      },
+      {
+        "name": "accept",
+        "value": "*/*"
+      },
+      {
+        "name": "accept-charset",
+        "value": ""
+      }
+    ],
+    "description": "Create column b_p131_json at index 9 by fetching URLs based on column birthPlace using expression grel:\"https://www.wikidata.org/w/api.php?action=wbgetclaims&format=json&property=P131&entity=\" + value"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [
+        {
+          "type": "list",
+          "name": "birthPlace",
+          "expression": "isBlank(value)",
+          "columnName": "birthPlace",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": false,
+                "l": "false"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        },
+        {
+          "type": "list",
+          "name": "birthCoord",
+          "expression": "isBlank(value)",
+          "columnName": "birthCoord",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": true,
+                "l": "true"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        },
+        {
+          "type": "list",
+          "name": "deathPlace",
+          "expression": "isBlank(value)",
+          "columnName": "deathPlace",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": false,
+                "l": "false"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        }
+      ],
+      "mode": "row-based"
+    },
+    "baseColumnName": "b_p131_json",
+    "expression": "grel:value.parseJson().claims.P131[0].mainsnak.datavalue.value.id",
+    "onError": "set-to-blank",
+    "newColumnName": "b_parent",
+    "columnInsertIndex": 10,
+    "description": "Create column b_parent at index 10 based on column b_p131_json using expression grel:value.parseJson().claims.P131[0].mainsnak.datavalue.value.id"
+  },
+  {
+    "op": "core/column-addition-by-fetching-urls",
+    "engineConfig": {
+      "facets": [
+        {
+          "type": "list",
+          "name": "birthPlace",
+          "expression": "isBlank(value)",
+          "columnName": "birthPlace",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": false,
+                "l": "false"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        },
+        {
+          "type": "list",
+          "name": "birthCoord",
+          "expression": "isBlank(value)",
+          "columnName": "birthCoord",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": true,
+                "l": "true"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        },
+        {
+          "type": "list",
+          "name": "deathPlace",
+          "expression": "isBlank(value)",
+          "columnName": "deathPlace",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": false,
+                "l": "false"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        }
+      ],
+      "mode": "row-based"
+    },
+    "baseColumnName": "b_parent",
+    "urlExpression": "grel:\"https://www.wikidata.org/w/api.php?action=wbgetclaims&format=json&property=P625&entity=\" + value",
+    "onError": "store-error",
+    "newColumnName": "b_parent_json",
+    "columnInsertIndex": 11,
+    "delay": 500,
+    "cacheResponses": true,
+    "httpHeadersJson": [
+      {
+        "name": "authorization",
+        "value": ""
+      },
+      {
+        "name": "if-modified-since",
+        "value": ""
+      },
+      {
+        "name": "accept-language",
+        "value": ""
+      },
+      {
+        "name": "accept-encoding",
+        "value": ""
+      },
+      {
+        "name": "user-agent",
+        "value": "HausarbeitDH/1.0 (Kontakt: mm226ap@student.lnu.se)"
+      },
+      {
+        "name": "accept",
+        "value": "*/*"
+      },
+      {
+        "name": "accept-charset",
+        "value": ""
+      }
+    ],
+    "description": "Create column b_parent_json at index 11 by fetching URLs based on column b_parent using expression grel:\"https://www.wikidata.org/w/api.php?action=wbgetclaims&format=json&property=P625&entity=\" + value"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [
+        {
+          "type": "list",
+          "name": "birthPlace",
+          "expression": "isBlank(value)",
+          "columnName": "birthPlace",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": false,
+                "l": "false"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        },
+        {
+          "type": "list",
+          "name": "birthCoord",
+          "expression": "isBlank(value)",
+          "columnName": "birthCoord",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": true,
+                "l": "true"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        },
+        {
+          "type": "list",
+          "name": "deathPlace",
+          "expression": "isBlank(value)",
+          "columnName": "deathPlace",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": false,
+                "l": "false"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        }
+      ],
+      "mode": "row-based"
+    },
+    "baseColumnName": "b_parent_json",
+    "expression": "grel:with(value.parseJson().claims.P625[0].mainsnak.datavalue.value, c, \"Point(\" + c.longitude + \" \" + c.latitude + \")\")",
+    "onError": "set-to-blank",
+    "newColumnName": "b_parent_coord",
+    "columnInsertIndex": 12,
+    "description": "Create column b_parent_coord at index 12 based on column b_parent_json using expression grel:with(value.parseJson().claims.P625[0].mainsnak.datavalue.value, c, \"Point(\" + c.longitude + \" \" + c.latitude + \")\")"
+  },
+  {
+    "op": "core/column-addition-by-fetching-urls",
+    "engineConfig": {
+      "facets": [
+        {
+          "type": "list",
+          "name": "birthPlace",
+          "expression": "isBlank(value)",
+          "columnName": "birthPlace",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": false,
+                "l": "false"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        },
+        {
+          "type": "list",
+          "name": "birthCoord",
+          "expression": "isBlank(value)",
+          "columnName": "birthCoord",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": true,
+                "l": "true"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        },
+        {
+          "type": "list",
+          "name": "deathPlace",
+          "expression": "isBlank(value)",
+          "columnName": "deathPlace",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": false,
+                "l": "false"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        },
+        {
+          "type": "list",
+          "name": "b_parent_coord",
+          "expression": "isBlank(value)",
+          "columnName": "b_parent_coord",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": true,
+                "l": "true"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        },
+        {
+          "type": "list",
+          "name": "b_parent",
+          "expression": "isBlank(value)",
+          "columnName": "b_parent",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": false,
+                "l": "false"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        }
+      ],
+      "mode": "row-based"
+    },
+    "baseColumnName": "b_parent",
+    "urlExpression": "grel:\"https://www.wikidata.org/w/api.php?action=wbgetclaims&format=json&property=P131&entity=\" + value",
+    "onError": "store-error",
+    "newColumnName": "b_p131_json2",
+    "columnInsertIndex": 11,
+    "delay": 500,
+    "cacheResponses": true,
+    "httpHeadersJson": [
+      {
+        "name": "authorization",
+        "value": ""
+      },
+      {
+        "name": "if-modified-since",
+        "value": ""
+      },
+      {
+        "name": "accept-language",
+        "value": ""
+      },
+      {
+        "name": "accept-encoding",
+        "value": ""
+      },
+      {
+        "name": "user-agent",
+        "value": "HausarbeitDH/1.0 (Kontakt: mm226ap@student.lnu.se)"
+      },
+      {
+        "name": "accept",
+        "value": "*/*"
+      },
+      {
+        "name": "accept-charset",
+        "value": ""
+      }
+    ],
+    "description": "Create column b_p131_json2 at index 11 by fetching URLs based on column b_parent using expression grel:\"https://www.wikidata.org/w/api.php?action=wbgetclaims&format=json&property=P131&entity=\" + value"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [
+        {
+          "type": "list",
+          "name": "birthPlace",
+          "expression": "isBlank(value)",
+          "columnName": "birthPlace",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": false,
+                "l": "false"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        },
+        {
+          "type": "list",
+          "name": "birthCoord",
+          "expression": "isBlank(value)",
+          "columnName": "birthCoord",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": true,
+                "l": "true"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        },
+        {
+          "type": "list",
+          "name": "deathPlace",
+          "expression": "isBlank(value)",
+          "columnName": "deathPlace",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": false,
+                "l": "false"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        },
+        {
+          "type": "list",
+          "name": "b_parent_coord",
+          "expression": "isBlank(value)",
+          "columnName": "b_parent_coord",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": true,
+                "l": "true"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        },
+        {
+          "type": "list",
+          "name": "b_parent",
+          "expression": "isBlank(value)",
+          "columnName": "b_parent",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": false,
+                "l": "false"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        }
+      ],
+      "mode": "row-based"
+    },
+    "baseColumnName": "b_p131_json2",
+    "expression": "grel:value.parseJson().claims.P131[0].mainsnak.datavalue.value.id",
+    "onError": "set-to-blank",
+    "newColumnName": "b_parent2",
+    "columnInsertIndex": 12,
+    "description": "Create column b_parent2 at index 12 based on column b_p131_json2 using expression grel:value.parseJson().claims.P131[0].mainsnak.datavalue.value.id"
+  },
+  {
+    "op": "core/column-addition-by-fetching-urls",
+    "engineConfig": {
+      "facets": [
+        {
+          "type": "list",
+          "name": "birthPlace",
+          "expression": "isBlank(value)",
+          "columnName": "birthPlace",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": false,
+                "l": "false"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        },
+        {
+          "type": "list",
+          "name": "birthCoord",
+          "expression": "isBlank(value)",
+          "columnName": "birthCoord",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": true,
+                "l": "true"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        },
+        {
+          "type": "list",
+          "name": "deathPlace",
+          "expression": "isBlank(value)",
+          "columnName": "deathPlace",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": false,
+                "l": "false"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        },
+        {
+          "type": "list",
+          "name": "b_parent_coord",
+          "expression": "isBlank(value)",
+          "columnName": "b_parent_coord",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": true,
+                "l": "true"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        },
+        {
+          "type": "list",
+          "name": "b_parent",
+          "expression": "isBlank(value)",
+          "columnName": "b_parent",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": false,
+                "l": "false"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        }
+      ],
+      "mode": "row-based"
+    },
+    "baseColumnName": "b_parent2",
+    "urlExpression": "grel:\"https://www.wikidata.org/w/api.php?action=wbgetclaims&format=json&property=P625&entity=\" + value",
+    "onError": "store-error",
+    "newColumnName": "b_parent2_json",
+    "columnInsertIndex": 13,
+    "delay": 500,
+    "cacheResponses": true,
+    "httpHeadersJson": [
+      {
+        "name": "authorization",
+        "value": ""
+      },
+      {
+        "name": "if-modified-since",
+        "value": ""
+      },
+      {
+        "name": "accept-language",
+        "value": ""
+      },
+      {
+        "name": "accept-encoding",
+        "value": ""
+      },
+      {
+        "name": "user-agent",
+        "value": "HausarbeitDH/1.0 (Kontakt: mm226ap@student.lnu.se)"
+      },
+      {
+        "name": "accept",
+        "value": "*/*"
+      },
+      {
+        "name": "accept-charset",
+        "value": ""
+      }
+    ],
+    "description": "Create column b_parent2_json at index 13 by fetching URLs based on column b_parent2 using expression grel:\"https://www.wikidata.org/w/api.php?action=wbgetclaims&format=json&property=P625&entity=\" + value"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [
+        {
+          "type": "list",
+          "name": "birthPlace",
+          "expression": "isBlank(value)",
+          "columnName": "birthPlace",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": false,
+                "l": "false"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        },
+        {
+          "type": "list",
+          "name": "birthCoord",
+          "expression": "isBlank(value)",
+          "columnName": "birthCoord",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": true,
+                "l": "true"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        },
+        {
+          "type": "list",
+          "name": "deathPlace",
+          "expression": "isBlank(value)",
+          "columnName": "deathPlace",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": false,
+                "l": "false"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        },
+        {
+          "type": "list",
+          "name": "b_parent_coord",
+          "expression": "isBlank(value)",
+          "columnName": "b_parent_coord",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": true,
+                "l": "true"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        },
+        {
+          "type": "list",
+          "name": "b_parent",
+          "expression": "isBlank(value)",
+          "columnName": "b_parent",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": false,
+                "l": "false"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        }
+      ],
+      "mode": "row-based"
+    },
+    "baseColumnName": "b_parent2_json",
+    "expression": "grel:with(value.parseJson().claims.P625[0].mainsnak.datavalue.value, c, \"Point(\" + c.longitude + \" \" + c.latitude + \")\")",
+    "onError": "set-to-blank",
+    "newColumnName": "b_parent2_coord",
+    "columnInsertIndex": 14,
+    "description": "Create column b_parent2_coord at index 14 based on column b_parent2_json using expression grel:with(value.parseJson().claims.P625[0].mainsnak.datavalue.value, c, \"Point(\" + c.longitude + \" \" + c.latitude + \")\")"
+  },
+  {
+    "op": "core/column-addition-by-fetching-urls",
+    "engineConfig": {
+      "facets": [
+        {
+          "type": "list",
+          "name": "birthPlace",
+          "expression": "isBlank(value)",
+          "columnName": "birthPlace",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": false,
+                "l": "false"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        },
+        {
+          "type": "list",
+          "name": "birthCoord",
+          "expression": "isBlank(value)",
+          "columnName": "birthCoord",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": true,
+                "l": "true"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        },
+        {
+          "type": "list",
+          "name": "deathPlace",
+          "expression": "isBlank(value)",
+          "columnName": "deathPlace",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": false,
+                "l": "false"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        },
+        {
+          "type": "list",
+          "name": "b_parent2_coord",
+          "expression": "isBlank(value)",
+          "columnName": "b_parent2_coord",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": true,
+                "l": "true"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        },
+        {
+          "type": "list",
+          "name": "b_parent2",
+          "expression": "isBlank(value)",
+          "columnName": "b_parent2",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": false,
+                "l": "false"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        }
+      ],
+      "mode": "row-based"
+    },
+    "baseColumnName": "b_parent2",
+    "urlExpression": "grel:\"https://www.wikidata.org/w/api.php?action=wbgetclaims&format=json&property=P131&entity=\" + value",
+    "onError": "store-error",
+    "newColumnName": "b_p131_json3",
+    "columnInsertIndex": 13,
+    "delay": 500,
+    "cacheResponses": true,
+    "httpHeadersJson": [
+      {
+        "name": "authorization",
+        "value": ""
+      },
+      {
+        "name": "if-modified-since",
+        "value": ""
+      },
+      {
+        "name": "accept-language",
+        "value": ""
+      },
+      {
+        "name": "accept-encoding",
+        "value": ""
+      },
+      {
+        "name": "user-agent",
+        "value": "HausarbeitDH/1.0 (Kontakt: mm226ap@student.lnu.se)"
+      },
+      {
+        "name": "accept",
+        "value": "*/*"
+      },
+      {
+        "name": "accept-charset",
+        "value": ""
+      }
+    ],
+    "description": "Create column b_p131_json3 at index 13 by fetching URLs based on column b_parent2 using expression grel:\"https://www.wikidata.org/w/api.php?action=wbgetclaims&format=json&property=P131&entity=\" + value"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [
+        {
+          "type": "list",
+          "name": "birthPlace",
+          "expression": "isBlank(value)",
+          "columnName": "birthPlace",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": false,
+                "l": "false"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        },
+        {
+          "type": "list",
+          "name": "birthCoord",
+          "expression": "isBlank(value)",
+          "columnName": "birthCoord",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": true,
+                "l": "true"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        },
+        {
+          "type": "list",
+          "name": "deathPlace",
+          "expression": "isBlank(value)",
+          "columnName": "deathPlace",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": false,
+                "l": "false"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        },
+        {
+          "type": "list",
+          "name": "b_parent2_coord",
+          "expression": "isBlank(value)",
+          "columnName": "b_parent2_coord",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": true,
+                "l": "true"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        },
+        {
+          "type": "list",
+          "name": "b_parent2",
+          "expression": "isBlank(value)",
+          "columnName": "b_parent2",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": false,
+                "l": "false"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        }
+      ],
+      "mode": "row-based"
+    },
+    "baseColumnName": "b_p131_json3",
+    "expression": "grel:value.parseJson().claims.P131[0].mainsnak.datavalue.value.id",
+    "onError": "set-to-blank",
+    "newColumnName": "b_parent3",
+    "columnInsertIndex": 14,
+    "description": "Create column b_parent3 at index 14 based on column b_p131_json3 using expression grel:value.parseJson().claims.P131[0].mainsnak.datavalue.value.id"
+  },
+  {
+    "op": "core/column-addition-by-fetching-urls",
+    "engineConfig": {
+      "facets": [
+        {
+          "type": "list",
+          "name": "birthPlace",
+          "expression": "isBlank(value)",
+          "columnName": "birthPlace",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": false,
+                "l": "false"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        },
+        {
+          "type": "list",
+          "name": "birthCoord",
+          "expression": "isBlank(value)",
+          "columnName": "birthCoord",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": true,
+                "l": "true"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        },
+        {
+          "type": "list",
+          "name": "deathPlace",
+          "expression": "isBlank(value)",
+          "columnName": "deathPlace",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": false,
+                "l": "false"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        },
+        {
+          "type": "list",
+          "name": "b_parent2_coord",
+          "expression": "isBlank(value)",
+          "columnName": "b_parent2_coord",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": true,
+                "l": "true"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        },
+        {
+          "type": "list",
+          "name": "b_parent2",
+          "expression": "isBlank(value)",
+          "columnName": "b_parent2",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": false,
+                "l": "false"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        }
+      ],
+      "mode": "row-based"
+    },
+    "baseColumnName": "b_parent3",
+    "urlExpression": "grel:\"https://www.wikidata.org/w/api.php?action=wbgetclaims&format=json&property=P625&entity=\" + value",
+    "onError": "store-error",
+    "newColumnName": "b_parent3_json",
+    "columnInsertIndex": 15,
+    "delay": 500,
+    "cacheResponses": true,
+    "httpHeadersJson": [
+      {
+        "name": "authorization",
+        "value": ""
+      },
+      {
+        "name": "if-modified-since",
+        "value": ""
+      },
+      {
+        "name": "accept-language",
+        "value": ""
+      },
+      {
+        "name": "accept-encoding",
+        "value": ""
+      },
+      {
+        "name": "user-agent",
+        "value": "HausarbeitDH/1.0 (Kontakt: mm226ap@student.lnu.se)"
+      },
+      {
+        "name": "accept",
+        "value": "*/*"
+      },
+      {
+        "name": "accept-charset",
+        "value": ""
+      }
+    ],
+    "description": "Create column b_parent3_json at index 15 by fetching URLs based on column b_parent3 using expression grel:\"https://www.wikidata.org/w/api.php?action=wbgetclaims&format=json&property=P625&entity=\" + value"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [
+        {
+          "type": "list",
+          "name": "birthPlace",
+          "expression": "isBlank(value)",
+          "columnName": "birthPlace",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": false,
+                "l": "false"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        },
+        {
+          "type": "list",
+          "name": "birthCoord",
+          "expression": "isBlank(value)",
+          "columnName": "birthCoord",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": true,
+                "l": "true"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        },
+        {
+          "type": "list",
+          "name": "deathPlace",
+          "expression": "isBlank(value)",
+          "columnName": "deathPlace",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": false,
+                "l": "false"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        },
+        {
+          "type": "list",
+          "name": "b_parent2_coord",
+          "expression": "isBlank(value)",
+          "columnName": "b_parent2_coord",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": true,
+                "l": "true"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        },
+        {
+          "type": "list",
+          "name": "b_parent2",
+          "expression": "isBlank(value)",
+          "columnName": "b_parent2",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": false,
+                "l": "false"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        }
+      ],
+      "mode": "row-based"
+    },
+    "baseColumnName": "b_parent3_json",
+    "expression": "grel:with(value.parseJson().claims.P625[0].mainsnak.datavalue.value, c, \"Point(\" + c.longitude + \" \" + c.latitude + \")\")",
+    "onError": "set-to-blank",
+    "newColumnName": "b_parent3_coord",
+    "columnInsertIndex": 16,
+    "description": "Create column b_parent3_coord at index 16 based on column b_parent3_json using expression grel:with(value.parseJson().claims.P625[0].mainsnak.datavalue.value, c, \"Point(\" + c.longitude + \" \" + c.latitude + \")\")"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [
+        {
+          "type": "list",
+          "name": "birthPlace",
+          "expression": "isBlank(value)",
+          "columnName": "birthPlace",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": false,
+                "l": "false"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        },
+        {
+          "type": "list",
+          "name": "birthCoord",
+          "expression": "isBlank(value)",
+          "columnName": "birthCoord",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": true,
+                "l": "true"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        },
+        {
+          "type": "list",
+          "name": "deathPlace",
+          "expression": "isBlank(value)",
+          "columnName": "deathPlace",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": false,
+                "l": "false"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        }
+      ],
+      "mode": "row-based"
+    },
+    "columnName": "birthCoord",
+    "expression": "grel:cells[\"b_parent_coord\"].value",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Text transform on cells in column birthCoord using expression grel:cells[\"b_parent_coord\"].value"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [
+        {
+          "type": "list",
+          "name": "birthPlace",
+          "expression": "isBlank(value)",
+          "columnName": "birthPlace",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": false,
+                "l": "false"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        },
+        {
+          "type": "list",
+          "name": "birthCoord",
+          "expression": "isBlank(value)",
+          "columnName": "birthCoord",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": true,
+                "l": "true"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        },
+        {
+          "type": "list",
+          "name": "deathPlace",
+          "expression": "isBlank(value)",
+          "columnName": "deathPlace",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": false,
+                "l": "false"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        }
+      ],
+      "mode": "row-based"
+    },
+    "columnName": "birthCoord",
+    "expression": "grel:cells[\"b_parent2_coord\"].value",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Text transform on cells in column birthCoord using expression grel:cells[\"b_parent2_coord\"].value"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "b_parent3_coord",
+    "description": "Remove column b_parent3_coord"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "b_parent3_json",
+    "description": "Remove column b_parent3_json"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "b_parent3",
+    "description": "Remove column b_parent3"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "b_p131_json3",
+    "description": "Remove column b_p131_json3"
+  },
+  {
+    "op": "core/column-addition-by-fetching-urls",
+    "engineConfig": {
+      "facets": [
+        {
+          "type": "list",
+          "name": "deathPlace",
+          "expression": "isBlank(value)",
+          "columnName": "deathPlace",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": false,
+                "l": "false"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        },
+        {
+          "type": "list",
+          "name": "deathCoord",
+          "expression": "isBlank(value)",
+          "columnName": "deathCoord",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": true,
+                "l": "true"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        },
+        {
+          "type": "list",
+          "name": "birthPlace",
+          "expression": "isBlank(value)",
+          "columnName": "birthPlace",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": false,
+                "l": "false"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        }
+      ],
+      "mode": "row-based"
+    },
+    "baseColumnName": "deathPlace",
+    "urlExpression": "grel:\"https://www.wikidata.org/w/api.php?action=wbgetclaims&format=json&property=P131&entity=\" + value",
+    "onError": "store-error",
+    "newColumnName": "d_p131_json",
+    "columnInsertIndex": 20,
+    "delay": 500,
+    "cacheResponses": true,
+    "httpHeadersJson": [
+      {
+        "name": "authorization",
+        "value": ""
+      },
+      {
+        "name": "if-modified-since",
+        "value": ""
+      },
+      {
+        "name": "accept-language",
+        "value": ""
+      },
+      {
+        "name": "accept-encoding",
+        "value": ""
+      },
+      {
+        "name": "user-agent",
+        "value": "HausarbeitDH/1.0 (Kontakt: mm226ap@student.lnu.se)"
+      },
+      {
+        "name": "accept",
+        "value": "*/*"
+      },
+      {
+        "name": "accept-charset",
+        "value": ""
+      }
+    ],
+    "description": "Create column d_p131_json at index 20 by fetching URLs based on column deathPlace using expression grel:\"https://www.wikidata.org/w/api.php?action=wbgetclaims&format=json&property=P131&entity=\" + value"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [
+        {
+          "type": "list",
+          "name": "deathPlace",
+          "expression": "isBlank(value)",
+          "columnName": "deathPlace",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": false,
+                "l": "false"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        },
+        {
+          "type": "list",
+          "name": "deathCoord",
+          "expression": "isBlank(value)",
+          "columnName": "deathCoord",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": true,
+                "l": "true"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        },
+        {
+          "type": "list",
+          "name": "birthPlace",
+          "expression": "isBlank(value)",
+          "columnName": "birthPlace",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": false,
+                "l": "false"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        }
+      ],
+      "mode": "row-based"
+    },
+    "baseColumnName": "d_p131_json",
+    "expression": "grel:value.parseJson().claims.P131[0].mainsnak.datavalue.value.id",
+    "onError": "set-to-blank",
+    "newColumnName": "d_parent",
+    "columnInsertIndex": 21,
+    "description": "Create column d_parent at index 21 based on column d_p131_json using expression grel:value.parseJson().claims.P131[0].mainsnak.datavalue.value.id"
+  },
+  {
+    "op": "core/column-addition-by-fetching-urls",
+    "engineConfig": {
+      "facets": [
+        {
+          "type": "list",
+          "name": "deathPlace",
+          "expression": "isBlank(value)",
+          "columnName": "deathPlace",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": false,
+                "l": "false"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        },
+        {
+          "type": "list",
+          "name": "deathCoord",
+          "expression": "isBlank(value)",
+          "columnName": "deathCoord",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": true,
+                "l": "true"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        },
+        {
+          "type": "list",
+          "name": "birthPlace",
+          "expression": "isBlank(value)",
+          "columnName": "birthPlace",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": false,
+                "l": "false"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        }
+      ],
+      "mode": "row-based"
+    },
+    "baseColumnName": "d_parent",
+    "urlExpression": "grel:\"https://www.wikidata.org/w/api.php?action=wbgetclaims&format=json&property=P625&entity=\" + value",
+    "onError": "store-error",
+    "newColumnName": "d_parent_json",
+    "columnInsertIndex": 22,
+    "delay": 500,
+    "cacheResponses": true,
+    "httpHeadersJson": [
+      {
+        "name": "authorization",
+        "value": ""
+      },
+      {
+        "name": "if-modified-since",
+        "value": ""
+      },
+      {
+        "name": "accept-language",
+        "value": ""
+      },
+      {
+        "name": "accept-encoding",
+        "value": ""
+      },
+      {
+        "name": "user-agent",
+        "value": "HausarbeitDH/1.0 (Kontakt: mm226ap@student.lnu.se)"
+      },
+      {
+        "name": "accept",
+        "value": "*/*"
+      },
+      {
+        "name": "accept-charset",
+        "value": ""
+      }
+    ],
+    "description": "Create column d_parent_json at index 22 by fetching URLs based on column d_parent using expression grel:\"https://www.wikidata.org/w/api.php?action=wbgetclaims&format=json&property=P625&entity=\" + value"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [
+        {
+          "type": "list",
+          "name": "deathPlace",
+          "expression": "isBlank(value)",
+          "columnName": "deathPlace",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": false,
+                "l": "false"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        },
+        {
+          "type": "list",
+          "name": "deathCoord",
+          "expression": "isBlank(value)",
+          "columnName": "deathCoord",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": true,
+                "l": "true"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        },
+        {
+          "type": "list",
+          "name": "birthPlace",
+          "expression": "isBlank(value)",
+          "columnName": "birthPlace",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": false,
+                "l": "false"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        }
+      ],
+      "mode": "row-based"
+    },
+    "baseColumnName": "d_parent_json",
+    "expression": "grel:with(value.parseJson().claims.P625[0].mainsnak.datavalue.value, c, \"Point(\" + c.longitude + \" \" + c.latitude + \")\")",
+    "onError": "set-to-blank",
+    "newColumnName": "d_parent_coord",
+    "columnInsertIndex": 23,
+    "description": "Create column d_parent_coord at index 23 based on column d_parent_json using expression grel:with(value.parseJson().claims.P625[0].mainsnak.datavalue.value, c, \"Point(\" + c.longitude + \" \" + c.latitude + \")\")"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [
+        {
+          "type": "list",
+          "name": "deathPlace",
+          "expression": "isBlank(value)",
+          "columnName": "deathPlace",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": false,
+                "l": "false"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        },
+        {
+          "type": "list",
+          "name": "deathCoord",
+          "expression": "isBlank(value)",
+          "columnName": "deathCoord",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": true,
+                "l": "true"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        },
+        {
+          "type": "list",
+          "name": "birthPlace",
+          "expression": "isBlank(value)",
+          "columnName": "birthPlace",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": false,
+                "l": "false"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        }
+      ],
+      "mode": "row-based"
+    },
+    "columnName": "deathCoord",
+    "expression": "grel:cells[\"d_parent_coord\"].value",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Text transform on cells in column deathCoord using expression grel:cells[\"d_parent_coord\"].value"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "b_p131_json",
+    "description": "Remove column b_p131_json"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "b_p131_json2",
+    "description": "Remove column b_p131_json2"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "b_parent_json",
+    "description": "Remove column b_parent_json"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "b_parent2_json",
+    "description": "Remove column b_parent2_json"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "b_parent_coord",
+    "description": "Remove column b_parent_coord"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "b_parent2_coord",
+    "description": "Remove column b_parent2_coord"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "d_p131_json",
+    "description": "Remove column d_p131_json"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "d_parent_json",
+    "description": "Remove column d_parent_json"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "d_parent_coord",
+    "description": "Remove column d_parent_coord"
+  },
+  {
+    "op": "core/column-rename",
+    "oldColumnName": "b_parent",
+    "newColumnName": "birthCoord_from_P131",
+    "description": "Rename column b_parent to birthCoord_from_P131"
+  },
+  {
+    "op": "core/column-rename",
+    "oldColumnName": "b_parent2",
+    "newColumnName": "birthCoord_from_P131_level2",
+    "description": "Rename column b_parent2 to birthCoord_from_P131_level2"
+  },
+  {
+    "op": "core/column-rename",
+    "oldColumnName": "d_parent",
+    "newColumnName": "deathCoord_from_P131",
+    "description": "Rename column d_parent to deathCoord_from_P131"
+  }
+]

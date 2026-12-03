@@ -1,0 +1,33 @@
+SELECT ?person ?name_en ?name_ja ?occupations ?birthYear ?deathYear ?genderLabel
+       ?birthPlace ?birthPlaceLabel ?birthCoord
+       ?deathPlace ?deathPlaceLabel ?deathCoord
+WHERE {
+  {
+    SELECT ?person ?birthYear
+           (GROUP_CONCAT(DISTINCT ?occLabel; separator="; ") AS ?occupations)
+    WHERE {
+      hint:Query hint:optimizer "None".
+      VALUES ?country { wd:Q17 wd:Q188712 }
+      ?person wdt:P27 ?country.
+      ?person wdt:P106 ?occupation.
+      FILTER(?occupation IN (
+        wd:Q36180, wd:Q6625963, wd:Q49757, wd:Q11386386, wd:Q11122954,
+        wd:Q214917, wd:Q11774202, wd:Q4263842, wd:Q15949613, wd:Q4853732,
+        wd:Q11606860, wd:Q62083492, wd:Q18844224, wd:Q10297252, wd:Q12144794,
+        wd:Q3579035, wd:Q11236655, wd:Q4421425, wd:Q140197632, wd:Q106201362))
+      ?person wdt:P569 ?birth.
+      BIND(YEAR(?birth) AS ?birthYear)
+      FILTER(?birthYear >= 1850 && ?birthYear <= 1926)
+      ?occupation rdfs:label ?occLabel. FILTER(LANG(?occLabel) = "en")
+    }
+    GROUP BY ?person ?birthYear
+  }
+  OPTIONAL { ?person wdt:P21 ?gender. }
+  OPTIONAL { ?person wdt:P570 ?death. BIND(YEAR(?death) AS ?deathYear) }
+  OPTIONAL { ?person wdt:P19 ?birthPlace. OPTIONAL { ?birthPlace wdt:P625 ?birthCoord. } }
+  OPTIONAL { ?person wdt:P20 ?deathPlace. OPTIONAL { ?deathPlace wdt:P625 ?deathCoord. } }
+  OPTIONAL { ?person rdfs:label ?name_en. FILTER(LANG(?name_en) = "en") }
+  OPTIONAL { ?person rdfs:label ?name_ja. FILTER(LANG(?name_ja) = "ja") }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en,ja". }
+}
+ORDER BY ?birthYear
